@@ -1,0 +1,96 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="copyright" content="EBS꿈의지도. 사용하려면 허락이 필요합니다."><title>미래 명함 · EBS AI캠프</title><style>:root{--ink:#22283c;--line:#d9e0ea;--bg:#f5f7fb;--c:#0090c8;--cl:#e4f5fd;--hot:#ff6b4a;--sun:#ffd34d;--ok:#4caf50}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'NanumBarunGothic','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;padding-bottom:64px}
+[hidden]{display:none!important}
+header.top{background:var(--c);color:#fff;padding:12px 18px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}header.top h1{font-size:22px;margin:0;letter-spacing:-.5px}header.top p{margin:0;font-size:14px;opacity:.95;flex:1;min-width:200px}header.top a{color:#fff;font-size:14px}
+nav.tabs{display:flex;gap:6px;padding:9px 14px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:20}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:11px;padding:9px 15px;background:#e7ecf4;color:var(--ink);cursor:pointer;white-space:nowrap;min-height:42px}button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--c);color:#fff}button.h{background:var(--hot);color:#fff}button.on,nav.tabs button[aria-selected=true]{background:var(--ink);color:#fff}button.s{padding:4px 10px;min-height:32px;font-size:14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+main{max-width:1120px;margin:0 auto;padding:16px}section{display:none}section.on{display:block}h2{font-size:21px;margin:4px 0 6px}h3{font-size:17px;margin:0 0 8px}.sub{color:#5a6375;margin:0 0 12px;font-size:15px}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}input[type=text],input[type=number],textarea,select{font:inherit;border:1.5px solid #b9c4d4;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}textarea{width:100%;min-height:110px;resize:vertical}label{font-size:15px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:22px;padding:7px 14px;font-weight:600}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.msg{background:var(--cl);border-radius:11px;padding:10px 13px;margin:8px 0}.big{font-size:20px;font-weight:800}
+table.tb{border-collapse:collapse;width:100%;background:#fff}table.tb td,table.tb th{border:1px solid var(--line);padding:7px 9px;text-align:left;font-size:15px}table.tb th{background:var(--cl)}
+#own{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:#fff;font-size:12.6px;line-height:1.4;padding:7px 14px;text-align:center}#own b{color:var(--sun)}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:22px;z-index:70;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}#toast.on{opacity:1}
+.pr{display:none}.ownp{font-size:11px;color:#555;border-top:1px solid #999;margin-top:10px;padding-top:4px}
+@media print{body{background:#fff;padding:0}header.top,nav.tabs,main,#toast,#own{display:none!important}.pr{display:block;padding:0}@page{margin:12mm}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--c:#0090c8;--cl:#e4f5fd}</style></head><body>
+<header class="top"><h1>미래 명함</h1><p>좋아하는 것과 잘하는 힘을 골라, 나만의 꿈 명함을 만들어요.</p></header><nav class="tabs" id="tabs"></nav><main>
+<style>.jb{display:block;width:100%;text-align:left;white-space:normal;background:#fff;border:3px solid var(--line);padding:13px;line-height:1.45;font-weight:500}.jb b{font-size:19px;display:block}.jb.on{border-color:var(--hot);background:#fff5f1;color:var(--ink)}#cv{width:100%;max-width:640px;border-radius:18px;box-shadow:0 5px 18px #0002;display:block}.fc{font-size:30px;padding:3px 9px}.sw{width:44px;height:44px;border-radius:50%;min-height:0;padding:0}.sw.on{outline:4px solid var(--ink)}.step{color:var(--hot);font-weight:800;margin-right:6px}</style>
+<section id="ch"><h2>나를 골라요</h2><div class="c"><h3><span class="step">1</span>좋아하는 것 3개</h3><div class="row" id="a1"></div></div><div class="c"><h3><span class="step">2</span>잘하는 힘 2개</h3><div class="row" id="a2"></div></div><div class="c"><h3><span class="step">3</span>돕고 싶은 곳 1개</h3><div class="row" id="a3"></div></div><button class="h" id="fd" disabled>미래 직업 찾기</button> <span id="lf"></span></section>
+<section id="jo"><h2>나와 어울리는 미래 직업</h2><p class="sub">고른 것과 많이 겹치는 일 세 가지예요. 정해진 답이 아니니, 마음에 드는 것을 고르고 이름을 고쳐도 좋아요.</p><div class="g3" id="js"><p>먼저 ‘나를 골라요’를 해 주세요.</p></div></section>
+<section id="cd"><h2>명함 꾸미기</h2><div class="g2"><div class="c"><canvas id="cv" width="1000" height="600" role="img" aria-label="명함 미리 보기"></canvas><div class="row"><button class="p" id="sv">명함 저장</button><button id="pt">인쇄</button></div></div><div class="c"><label>별명 (진짜 이름은 쓰지 않아요)<br><input type="text" id="nk" maxlength="10" placeholder="예: 반짝 탐험가"></label><br><br><label>미래 직업<br><input type="text" id="jn" maxlength="18" style="width:100%"></label><br><br><label>내가 하는 일<br><input type="text" id="jw" maxlength="40" style="width:100%"></label><br><br><label>나의 AI 짝꿍<br><input type="text" id="ja" maxlength="34" style="width:100%"></label><h3 style="margin-top:14px">캐릭터</h3><div class="row" id="fc"></div><h3>색</h3><div class="row" id="co"></div></div></div></section>
+</main><div class="pr" id="pr"></div><div id="toast" role="status"></div><footer id="own">저작권과 사용권: <b>EBS꿈의지도</b> · 이 앱을 사용하려면 <b>EBS꿈의지도의 허락</b>이 필요합니다.</footer>
+<script>const $=i=>document.getElementById(i);
+function E(t,p={},...k){const e=document.createElement(t);for(const a in p){if(a=='cls')e.className=p[a];else if(a=='css')e.style.cssText=p[a];else if(a.startsWith('aria')||a=='role')e.setAttribute(a.replace('aria_','aria-'),p[a]);else e[a]=p[a]}k.flat().forEach(x=>x!=null&&e.append(x));return e}
+const OWN='이 앱의 저작권과 사용권은 EBS꿈의지도에 있습니다. 사용하려면 EBS꿈의지도의 허락이 필요합니다.';
+function tabs(L,on){const n=$('tabs');n.setAttribute('role','tablist');L.forEach(([id,t])=>n.append(E('button',{id:'t_'+id,textContent:t,role:'tab',onclick:()=>go(id)})));window.go=id=>{L.forEach(([i])=>{$(i).classList.toggle('on',i==id);$('t_'+i).setAttribute('aria-selected',i==id)});scrollTo(0,0);on&&on(id)};go(L[0][0])}
+let toT;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toT);toT=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+function dl(blob,name){const a=E('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const safe=s=>(s||'작품').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,30);
+function saveFile(kind,name,data){dl(new Blob([JSON.stringify({kind,data})],{type:'application/json'}),safe(name)+'.json');toast('이 기기에 저장했어요.')}
+function openFile(kind,cb){const f=E('input',{type:'file',accept:'.json,.html,application/json,text/html'});f.onchange=async()=>{try{const t=await f.files[0].text(),m=t.match(/id="ebs">([^<]*)</),o=JSON.parse(m?m[1]:t);if(o.kind!=kind)throw 0;cb(o.data);toast('불러왔어요.')}catch(e){toast('이 앱에서 저장한 파일이 아니에요.')}};f.click()}
+const keep={set(k,v){try{sessionStorage.setItem('ebs_'+k,JSON.stringify(v))}catch(e){}},get(k){try{return JSON.parse(sessionStorage.getItem('ebs_'+k))}catch(e){return null}}};
+function printOut(...n){const p=$('pr');p.replaceChildren(...n,E('p',{cls:'ownp',textContent:OWN}));setTimeout(()=>print(),60)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=E('textarea',{value:t});document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('복사했어요.')}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[Math.random()*a.length|0];
+/* 소리: 쿵 짝 칙 딩 */
+let AC;function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC}
+const SND=['쿵','짝','칙','딩'];let NB;
+function hit(k,t,out){const c=ac(),g=c.createGain();out=out||c.destination;g.connect(out);const o=(f,f2,d,v,ty)=>{const s=c.createOscillator();s.type=ty||'sine';s.frequency.setValueAtTime(f,t);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g);s.start(t);s.stop(t+d)},n=(hp,d,v)=>{if(!NB){NB=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=NB;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);s.start(t);s.stop(t+d)};
+[()=>o(150,45,.24,.9),()=>n(1200,.14,.5),()=>n(7000,.05,.28),()=>o(880,0,.45,.3,'triangle')][k]()}
+/* 박자판: G[소리][칸] */
+function beatGrid(box,G,n,ch){box.replaceChildren();G.forEach((r,k)=>{box.append(E('b',{textContent:SND[k]}));for(let i=0;i<n;i++)box.append(E('button',{cls:'bt'+(r[i]?' on':'')+(i%4==0?' q':''),aria_label:`${SND[k]} ${i+1}번째 칸`,aria_pressed:!!r[i],onclick(){r[i]=r[i]?0:1;this.classList.toggle('on',!!r[i]);this.setAttribute('aria-pressed',!!r[i]);if(r[i])hit(k,ac().currentTime);ch&&ch()}}))})}
+const loop={t:0,start(G,n,bpm,out,tick){this.stop();const c=ac();let i=0,nx=c.currentTime+.08;const st=30/bpm;this.t=setInterval(()=>{while(nx<c.currentTime+.15){for(let k=0;k<4;k++)if(G[k][i%n])hit(k,nx,out);tick&&tick(i%n);i++;nx+=st}},30)},stop(){clearInterval(this.t);this.t=0}};
+function wrap(x,t,w){const o=[];for(const para of String(t).split('\n')){let l='';for(const word of para.split(' ')){const tr=l?l+' '+word:word;if(x.measureText(tr).width<=w){l=tr;continue}if(l){o.push(l);l=''}if(x.measureText(word).width<=w){l=word;continue}for(const ch of word){if(x.measureText(l+ch).width>w){o.push(l);l=''}l+=ch}}o.push(l)}return o}
+const FT="'NanumBarunGothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+</script><script>
+const L1=['동물','그림','음악','운동','요리','우주','자연','책과 이야기','만들기','게임','옷과 꾸미기','탈것'],L2=['꼼꼼하게 살피기','새로운 생각 하기','친절하게 말하기','끝까지 해내기','손으로 만들기','차근차근 따지기','함께 힘 모으기','용기 있게 나서기'],L3=['아픈 사람','어린이','어르신','동물','지구 환경','우리 마을','멀리 있는 나라','우주'];
+/* 이름|하는 일|AI 짝꿍|좋아하는 것|힘|돕는 곳 */
+const J=`동물 마음 통역사|동물의 소리와 몸짓을 살펴 건강을 돌봐요|소리의 차이를 찾아 주는 AI|0,6|0,2|3
+바다 지킴이 연구원|바다 생물과 물의 변화를 조사해요|바닷속 사진을 나누어 주는 AI|0,6,11|0,5|3,4
+로봇 재활 도우미|로봇으로 다시 걷는 연습을 도와요|움직임을 재어 주는 AI|3,8|2,3|0,2
+맞춤 급식 연구가|모두가 맛있게 먹는 식단을 만들어요|영양을 계산해 주는 AI|4,6|0,1|0,1
+우주 농부|우주에서 자라는 채소를 길러요|빛과 물을 맞춰 주는 AI|5,6,4|3,5|7,4
+우주선 정비사|우주선이 안전한지 살피고 고쳐요|고장 난 곳을 찾아 주는 AI|5,8,11|0,4|7
+이야기 게임 작가|함께 돕는 게임의 이야기를 지어요|배경 그림을 제안하는 AI|7,9,1|1,2|1
+그림책 로봇 작가|아이의 이야기를 움직이는 책으로 만들어요|장면을 그려 보여 주는 AI|1,7,8|1,4|1
+마음 음악가|기분에 맞는 음악으로 쉬게 도와요|박자를 골라 주는 AI|2,7|2,1|0,2
+소리 놀이터 설계사|밟으면 노래가 나오는 놀이터를 만들어요|소리와 움직임을 잇는 AI|2,8,9|1,6|1,5
+친환경 옷 디자이너|버려진 천으로 새 옷을 만들어요|무늬를 제안하는 AI|10,1,6|1,4|4
+편한 옷 연구가|몸이 불편해도 입기 쉬운 옷을 만들어요|몸에 맞는 크기를 찾는 AI|10,8|2,0|0,2
+자율 버스 안내원|스스로 달리는 버스에서 손님을 도와요|안전한 길을 찾는 AI|11,9|2,7|2,5
+드론 구조 대원|드론으로 길 잃은 사람을 찾아요|사진에서 사람을 찾는 AI|11,3,6|7,0|5
+운동 기록 코치|다치지 않고 운동하게 도와요|자세를 살펴 주는 AI|3,9|2,5|1,2
+숲 의사|나무의 건강을 살피고 돌봐요|잎 사진으로 병을 찾는 AI|6,0|0,3|4
+쓰레기 변신 발명가|버려진 물건을 쓸모 있게 바꿔요|재료를 나누어 주는 AI|8,6,1|1,4|4,5
+로봇 요리사 선생님|로봇에게 새로운 요리를 가르쳐요|차례를 기억하는 AI|4,8|3,4|1,5
+마을 문제 해결사|마을의 불편을 모아 함께 풀어요|많은 의견을 묶어 주는 AI|7,9,8|6,7|5
+어르신 말동무 로봇 기획자|옛이야기를 나누는 로봇을 만들어요|말을 알아듣는 AI|7,2,8|2,6|2
+세계 어린이 통역 친구|다른 나라 친구들을 이어 줘요|여러 나라 말을 바꿔 주는 AI|7,2,9|2,6|6,1
+물 찾기 탐험가|깨끗한 물이 필요한 곳을 도와요|위성 사진을 읽는 AI|6,5,11|7,5|6,4
+별빛 안내원|밤하늘 이야기를 쉽게 들려줘요|별자리를 찾아 주는 AI|5,7,1|2,0|7,1
+게임 안전 지킴이|모두가 즐거운 게임 세상을 만들어요|나쁜 말을 걸러 주는 AI|9,7|0,6|1
+문화재 되살림 전문가|깨진 유물의 모양을 되찾아 줘요|빠진 조각을 짐작하는 AI|1,8,7|0,3|5
+전통 무늬 디자이너|옛 무늬로 새로운 물건을 꾸며요|무늬를 이어 그리는 AI|1,10,8|1,3|5,6
+생일 케이크 발명가|못 먹는 재료가 있어도 즐길 케이크를 만들어요|바꿀 재료를 찾는 AI|4,1,8|1,2|1,0
+달리기 길 설계사|안전하고 즐거운 산책길을 만들어요|사람이 붐비는 때를 알려 주는 AI|3,6,11|5,6|5,2`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],w:a[1],a:a[2],t:[a[3],a[4],a[5]].map(x=>x.split(',').map(Number))}});
+const FA=['🦊','🐼','🦉','🐬','🦁','🐢','🤖','🦄','🐧','🦋'],CO=['#0090c8','#ff7a59','#5cb85c','#8c6bd8','#f2a900','#e0579a'];
+let S=keep.get('job')||{s:[[],[],[]],nk:'',j:null,f:'🦊',c:'#0090c8',jn:'',jw:'',ja:''};const MX=[3,2,1];
+[L1,L2,L3].forEach((L,k)=>$('a'+(k+1)).replaceChildren(...L.map((t,i)=>E('button',{cls:'chip'+(S.s[k].includes(i)?' on':''),textContent:t,aria_pressed:S.s[k].includes(i),onclick(){const a=S.s[k],p=a.indexOf(i);if(p>=0)a.splice(p,1);else if(MX[k]==1){a.length=0;a.push(i)}else if(a.length<MX[k])a.push(i);else return toast(`${MX[k]}개까지 골라요. 하나를 다시 눌러 빼 보세요.`);[...this.parentNode.children].forEach((b,n)=>{b.classList.toggle('on',a.includes(n));b.setAttribute('aria-pressed',a.includes(n))});chk()}}))));
+function chk(){const r=S.s.map((a,k)=>MX[k]-a.length),n=r[0]+r[1]+r[2];$('fd').disabled=n>0;$('lf').textContent=n?`${n}개 더 골라요`:'다 골랐어요!';keep.set('job',S)}
+function find(){const R=J.map((j,i)=>[j.t[0].filter(x=>S.s[0].includes(x)).length*2+j.t[1].filter(x=>S.s[1].includes(x)).length*1.5+j.t[2].filter(x=>S.s[2].includes(x)).length*3+Math.random()*.4,j]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+$('js').replaceChildren(...R.map(([_,j])=>{const w=[...j.t[0].filter(x=>S.s[0].includes(x)).map(x=>L1[x]),...j.t[1].filter(x=>S.s[1].includes(x)).map(x=>L2[x]),...j.t[2].filter(x=>S.s[2].includes(x)).map(x=>L3[x])];return E('button',{cls:'jb',onclick(){[...$('js').children].forEach(b=>b.classList.remove('on'));this.classList.add('on');S.jn=j.n;S.jw=j.w;S.ja=j.a;fill();toast('명함에 넣었어요.');setTimeout(()=>go('cd'),500)}},E('b',{textContent:j.n}),j.w+'.',E('br'),'🤖 '+j.a,E('br'),E('small',{textContent:'겹친 것: '+(w.join(', ')||'새로운 도전')}))}));go('jo')}
+$('fd').onclick=find;
+function fill(){for(const k of['nk','jn','jw','ja'])$(k).value=S[k];paint()}
+for(const k of['nk','jn','jw','ja'])$(k).oninput=e=>{S[k]=e.target.value;paint()};
+$('fc').append(...FA.map(f=>E('button',{cls:'fc',textContent:f,aria_label:'캐릭터 '+f,onclick(){S.f=f;paint()}})));$('co').append(...CO.map((c,i)=>E('button',{cls:'sw',css:'background:'+c,aria_label:`${i+1}번 색`,onclick(){S.c=c;paint()}})));
+function paint(){const x=$('cv').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,600);x.fillStyle=S.c;x.fillRect(0,0,340,600);x.fillStyle='#ffffff33';[[60,70,46],[290,520,90],[300,110,30],[40,500,60]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});x.fillStyle='#fff';x.beginPath();x.arc(170,250,118,0,7);x.fill();x.textAlign='center';x.font='140px serif';x.textBaseline='middle';x.fillStyle='#222';x.fillText(S.f,170,262);x.fillStyle='#fff';x.font='bold 40px '+FT;wrap(x,S.nk||'나의 별명',300).slice(0,2).forEach((l,i)=>x.fillText(l,170,430+i*48));x.textAlign='left';x.textBaseline='alphabetic';let y=96;const w=(t,f,c,h)=>{x.font=f;x.fillStyle=c;wrap(x,t,590).slice(0,2).forEach(l=>{x.fillText(l,380,y);y+=h})};w('20년 뒤의 나','bold 26px '+FT,S.c,60);w(S.jn||'미래 직업','bold 54px '+FT,'#22283c',62);y+=22;w('하는 일','bold 24px '+FT,S.c,38);w(S.jw||'누구를 어떻게 돕나요?','30px '+FT,'#22283c',42);y+=20;w('AI 짝꿍','bold 24px '+FT,S.c,38);w(S.ja||'어떤 AI와 함께하나요?','30px '+FT,'#22283c',42);x.font='15px '+FT;x.fillStyle='#889';x.fillText('EBS AI캠프 ‘미래 명함’ · 앱의 저작권과 사용권: EBS꿈의지도(허락 필요)',380,578);[...$('co').children].forEach((b,i)=>b.classList.toggle('on',CO[i]==S.c));keep.set('job',S)}
+$('sv').onclick=()=>$('cv').toBlob(b=>{dl(b,safe('미래명함_'+(S.nk||'나'))+'.png');toast('그림으로 저장했어요.')});
+$('pt').onclick=()=>{const i=()=>E('img',{src:$('cv').toDataURL(),css:'width:90mm;border:1px dashed #999;margin:3mm'});printOut(E('div',{},i(),i(),i(),i()))};
+tabs([['ch','나를 골라요'],['jo','직업 만나기'],['cd','명함 꾸미기']]);chk();fill();
+</script>
+</body></html>

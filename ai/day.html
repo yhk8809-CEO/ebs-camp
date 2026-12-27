@@ -1,0 +1,85 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="copyright" content="EBS꿈의지도. 사용하려면 허락이 필요합니다."><title>직업 24시 · EBS AI캠프</title><style>:root{--ink:#22283c;--line:#d9e0ea;--bg:#f5f7fb;--c:#0090c8;--cl:#e4f5fd;--hot:#ff6b4a;--sun:#ffd34d;--ok:#4caf50}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'NanumBarunGothic','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;padding-bottom:64px}
+[hidden]{display:none!important}
+header.top{background:var(--c);color:#fff;padding:12px 18px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}header.top h1{font-size:22px;margin:0;letter-spacing:-.5px}header.top p{margin:0;font-size:14px;opacity:.95;flex:1;min-width:200px}header.top a{color:#fff;font-size:14px}
+nav.tabs{display:flex;gap:6px;padding:9px 14px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:20}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:11px;padding:9px 15px;background:#e7ecf4;color:var(--ink);cursor:pointer;white-space:nowrap;min-height:42px}button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--c);color:#fff}button.h{background:var(--hot);color:#fff}button.on,nav.tabs button[aria-selected=true]{background:var(--ink);color:#fff}button.s{padding:4px 10px;min-height:32px;font-size:14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+main{max-width:1120px;margin:0 auto;padding:16px}section{display:none}section.on{display:block}h2{font-size:21px;margin:4px 0 6px}h3{font-size:17px;margin:0 0 8px}.sub{color:#5a6375;margin:0 0 12px;font-size:15px}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}input[type=text],input[type=number],textarea,select{font:inherit;border:1.5px solid #b9c4d4;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}textarea{width:100%;min-height:110px;resize:vertical}label{font-size:15px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:22px;padding:7px 14px;font-weight:600}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.msg{background:var(--cl);border-radius:11px;padding:10px 13px;margin:8px 0}.big{font-size:20px;font-weight:800}
+table.tb{border-collapse:collapse;width:100%;background:#fff}table.tb td,table.tb th{border:1px solid var(--line);padding:7px 9px;text-align:left;font-size:15px}table.tb th{background:var(--cl)}
+#own{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:#fff;font-size:12.6px;line-height:1.4;padding:7px 14px;text-align:center}#own b{color:var(--sun)}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:22px;z-index:70;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}#toast.on{opacity:1}
+.pr{display:none}.ownp{font-size:11px;color:#555;border-top:1px solid #999;margin-top:10px;padding-top:4px}
+@media print{body{background:#fff;padding:0}header.top,nav.tabs,main,#toast,#own{display:none!important}.pr{display:block;padding:0}@page{margin:12mm}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--c:#0a8f8a;--cl:#e0f5f3}</style></head><body>
+<header class="top"><h1>직업 24시</h1><p>새로 생긴 직업의 하루를 살아 봅니다. AI에게 맡길 일과 내가 할 일을 골라 보세요.</p></header><nav class="tabs" id="tabs"></nav><main>
+<style>.jb{white-space:normal;text-align:left;background:#fff;border:3px solid var(--line);padding:15px;font-weight:500;line-height:1.45}.jb b{display:block;font-size:20px}.jb span{font-size:42px;display:block;line-height:1.2}.mt{display:grid;grid-template-columns:92px 1fr 40px;gap:9px;align-items:center;margin:5px 0;font-weight:700}.br{height:17px;border-radius:9px;background:#e4e9f1;overflow:hidden}.br i{display:block;height:100%;background:var(--c);transition:width .5s}.tm{font-size:30px;font-weight:800;color:var(--hot)}.op{display:grid;gap:9px}.op button{white-space:normal;text-align:left;font-size:17px;padding:13px 16px}.op small{display:block;font-weight:400}#rp{display:grid;gap:12px}</style>
+<section id="jp"><h2>오늘 살아 볼 직업</h2><div class="g2" id="js"></div></section><section id="dy"><h2 id="dn">하루 시작</h2><div class="g2"><div class="c"><div id="sc"><p>먼저 직업을 골라 주세요.</p></div></div><div class="c"><h3>오늘의 눈금</h3><div id="mt"></div><p class="sub">정답은 없습니다. 무엇을 중요하게 여기는지에 따라 하루가 달라집니다.</p></div></div></section><section id="rs"><h2>하루 보고서</h2><div id="rp"><p class="msg">하루를 마치면 보고서가 나옵니다.</p></div></section>
+</main><div class="pr" id="pr"></div><div id="toast" role="status"></div><footer id="own">저작권과 사용권: <b>EBS꿈의지도</b> · 이 앱을 사용하려면 <b>EBS꿈의지도의 허락</b>이 필요합니다.</footer>
+<script>const $=i=>document.getElementById(i);
+function E(t,p={},...k){const e=document.createElement(t);for(const a in p){if(a=='cls')e.className=p[a];else if(a=='css')e.style.cssText=p[a];else if(a.startsWith('aria')||a=='role')e.setAttribute(a.replace('aria_','aria-'),p[a]);else e[a]=p[a]}k.flat().forEach(x=>x!=null&&e.append(x));return e}
+const OWN='이 앱의 저작권과 사용권은 EBS꿈의지도에 있습니다. 사용하려면 EBS꿈의지도의 허락이 필요합니다.';
+function tabs(L,on){const n=$('tabs');n.setAttribute('role','tablist');L.forEach(([id,t])=>n.append(E('button',{id:'t_'+id,textContent:t,role:'tab',onclick:()=>go(id)})));window.go=id=>{L.forEach(([i])=>{$(i).classList.toggle('on',i==id);$('t_'+i).setAttribute('aria-selected',i==id)});scrollTo(0,0);on&&on(id)};go(L[0][0])}
+let toT;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toT);toT=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+function dl(blob,name){const a=E('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const safe=s=>(s||'작품').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,30);
+function saveFile(kind,name,data){dl(new Blob([JSON.stringify({kind,data})],{type:'application/json'}),safe(name)+'.json');toast('이 기기에 저장했어요.')}
+function openFile(kind,cb){const f=E('input',{type:'file',accept:'.json,.html,application/json,text/html'});f.onchange=async()=>{try{const t=await f.files[0].text(),m=t.match(/id="ebs">([^<]*)</),o=JSON.parse(m?m[1]:t);if(o.kind!=kind)throw 0;cb(o.data);toast('불러왔어요.')}catch(e){toast('이 앱에서 저장한 파일이 아니에요.')}};f.click()}
+const keep={set(k,v){try{sessionStorage.setItem('ebs_'+k,JSON.stringify(v))}catch(e){}},get(k){try{return JSON.parse(sessionStorage.getItem('ebs_'+k))}catch(e){return null}}};
+function printOut(...n){const p=$('pr');p.replaceChildren(...n,E('p',{cls:'ownp',textContent:OWN}));setTimeout(()=>print(),60)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=E('textarea',{value:t});document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('복사했어요.')}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[Math.random()*a.length|0];
+/* 소리: 쿵 짝 칙 딩 */
+let AC;function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC}
+const SND=['쿵','짝','칙','딩'];let NB;
+function hit(k,t,out){const c=ac(),g=c.createGain();out=out||c.destination;g.connect(out);const o=(f,f2,d,v,ty)=>{const s=c.createOscillator();s.type=ty||'sine';s.frequency.setValueAtTime(f,t);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g);s.start(t);s.stop(t+d)},n=(hp,d,v)=>{if(!NB){NB=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=NB;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);s.start(t);s.stop(t+d)};
+[()=>o(150,45,.24,.9),()=>n(1200,.14,.5),()=>n(7000,.05,.28),()=>o(880,0,.45,.3,'triangle')][k]()}
+/* 박자판: G[소리][칸] */
+function beatGrid(box,G,n,ch){box.replaceChildren();G.forEach((r,k)=>{box.append(E('b',{textContent:SND[k]}));for(let i=0;i<n;i++)box.append(E('button',{cls:'bt'+(r[i]?' on':'')+(i%4==0?' q':''),aria_label:`${SND[k]} ${i+1}번째 칸`,aria_pressed:!!r[i],onclick(){r[i]=r[i]?0:1;this.classList.toggle('on',!!r[i]);this.setAttribute('aria-pressed',!!r[i]);if(r[i])hit(k,ac().currentTime);ch&&ch()}}))})}
+const loop={t:0,start(G,n,bpm,out,tick){this.stop();const c=ac();let i=0,nx=c.currentTime+.08;const st=30/bpm;this.t=setInterval(()=>{while(nx<c.currentTime+.15){for(let k=0;k<4;k++)if(G[k][i%n])hit(k,nx,out);tick&&tick(i%n);i++;nx+=st}},30)},stop(){clearInterval(this.t);this.t=0}};
+function wrap(x,t,w){const o=[];for(const para of String(t).split('\n')){let l='';for(const word of para.split(' ')){const tr=l?l+' '+word:word;if(x.measureText(tr).width<=w){l=tr;continue}if(l){o.push(l);l=''}if(x.measureText(word).width<=w){l=word;continue}for(const ch of word){if(x.measureText(l+ch).width>w){o.push(l);l=''}l+=ch}}o.push(l)}return o}
+const FT="'NanumBarunGothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+</script><script>
+/* 장면: [시각, 상황, [AI 결과, 시간,정확,마음], [내가], [함께]] */
+const J=[{n:'스마트팜 운영자',e:'🍓',d:'감지기와 로봇이 있는 온실에서 작물을 키웁니다.',s:[
+['06:30','밤새 온실 기록 3만 줄이 쌓였습니다. 이상한 곳을 찾아야 합니다.',['AI가 1분 만에 온도가 튄 구역 두 곳을 찾았습니다. 하나는 감지기 고장이었습니다.',3,1,0],['직접 읽다가 아침이 다 갔습니다. 그래도 온실 사정을 잘 알게 되었습니다.',-2,1,0],['AI가 고른 두 곳만 직접 가 보았습니다. 고장 난 감지기를 바로 바꾸었습니다.',2,3,0]],
+['09:00','잎에 처음 보는 갈색 점이 생겼습니다.',['AI가 병 이름을 하나 댔지만, 새로운 병이라 자신도가 낮았습니다.',2,-1,0],['책을 찾고 이웃 농부에게 물었습니다. 시간은 걸렸지만 까닭을 알아냈습니다.',-1,2,2],['AI가 고른 후보 셋을 들고 전문가에게 물었습니다. 빠르고 정확했습니다.',1,3,1]],
+['11:30','딸기를 딸 시간입니다. 아주 익은 것과 덜 익은 것이 섞여 있습니다.',['로봇이 쉬지 않고 땄지만, 잎에 가린 딸기는 놓쳤습니다.',3,0,0],['하나하나 살펴 땄습니다. 허리가 아프고 절반만 끝냈습니다.',-2,2,0],['로봇이 먼저 따고, 사람이 가린 곳을 살폈습니다.',2,2,1]],
+['14:00','초등학생들이 체험하러 왔습니다.',['안내 로봇이 설명했습니다. 질문이 나오자 같은 말을 되풀이했습니다.',2,0,-2],['직접 딸기 이야기를 들려주었습니다. 모두 즐거워했습니다.',-1,1,3],['로봇이 화면을 보여 주고, 나는 질문에 답했습니다.',1,2,2]],
+['17:00','내일 물을 얼마나 줄지 정해야 합니다. 비 소식이 있습니다.',['AI가 날씨에 맞춰 양을 정했습니다. 까닭은 알려 주지 않았습니다.',2,1,0],['경험으로 정했습니다. 작년과 달라 조금 많이 주었습니다.',0,-1,0],['AI가 낸 양과 까닭을 보고 한 구역만 조금 고쳤습니다.',1,3,0]]]},
+{n:'로봇 운영 전문가',e:'🦾',d:'식당과 병원에서 일하는 로봇이 안전하게 움직이도록 돌봅니다.',s:[
+['08:00','로봇 12대가 일을 시작하기 전 점검할 시간입니다.',['로봇이 스스로 점검해 모두 이상 없다고 했습니다. 바퀴에 낀 실은 알아채지 못했습니다.',3,-1,0],['한 대씩 손으로 살폈습니다. 바퀴의 실까지 찾았습니다.',-2,3,0],['자가 점검 뒤에 바퀴와 덮개만 눈으로 보았습니다.',1,3,0]],
+['10:30','로봇이 복도 한가운데서 멈춰 섰습니다.',['원격으로 다시 켰더니 움직였지만, 같은 곳에서 또 멈췄습니다.',2,-1,-1],['달려가 보니 새로 놓은 화분이 길을 막고 있었습니다.',-1,2,1],['기록에서 멈춘 자리를 찾고, 가서 화분을 옮긴 뒤 지도를 고쳤습니다.',1,3,1]],
+['12:30','한 손님이 로봇이 가까이 오면 무섭다고 하십니다.',['로봇이 밝은 목소리로 인사했습니다. 더 놀라셨습니다.',1,0,-3],['곁에 가서 천천히 설명하고 음식을 직접 가져다드렸습니다.',-1,1,3],['내가 먼저 인사하고, 로봇은 느린 속도로 바꾸었습니다.',0,2,3]],
+['15:00','로봇에게 새 메뉴 나르는 법을 가르쳐야 합니다. 국물이 있는 음식입니다.',['평소 설정으로 보냈더니 모퉁이에서 조금 흘렸습니다.',2,-2,-1],['여러 번 손으로 밀어 보며 알맞은 속도를 찾았습니다.',-2,2,0],['AI가 고른 속도 셋을 물그릇으로 시험해 하나를 정했습니다.',1,3,1]],
+['17:30','오늘 일을 다음 근무자에게 알려야 합니다.',['AI가 기록을 두 쪽으로 정리했습니다. 무서워한 손님 이야기는 빠졌습니다.',3,1,-1],['기억나는 대로 적었습니다. 멈춘 시각을 빠뜨렸습니다.',-1,-1,1],['AI가 만든 표에 손님 이야기를 덧붙였습니다.',2,2,2]]]},
+{n:'문화유산 디지털 기록가',e:'🏯',d:'오래된 건물과 유물을 사진과 3차원 자료로 남겨 지킵니다.',s:[
+['09:00','탑을 찍은 사진 800장을 정리해야 합니다.',['AI가 방향별로 나누었습니다. 흐린 사진도 섞여 들어갔습니다.',3,0,0],['하나씩 보며 골랐습니다. 하루가 거의 다 갔습니다.',-3,2,0],['AI가 나누고, 나는 흐린 사진만 뺐습니다.',2,3,0]],
+['11:00','탑의 한쪽 무늬가 닳아 보이지 않습니다.',['AI가 빈 곳을 그럴듯하게 채웠습니다. 진짜 무늬인지는 알 수 없습니다.',2,-2,0],['옛 사진과 기록을 찾아보았습니다. 일부만 알아냈습니다.',-1,3,1],['AI의 그림에 ‘짐작한 부분’이라고 표시하고 옛 기록과 견주었습니다.',1,3,1]],
+['13:30','마을 어르신이 탑에 얽힌 이야기를 들려주시겠다고 합니다.',['녹음해서 AI에게 글로 옮기게 했습니다. 옛말을 여러 곳 잘못 적었습니다.',2,-1,-1],['마주 앉아 들으며 받아 적었습니다. 사진도 보여 주셨습니다.',-1,1,3],['허락을 받아 녹음하고, AI가 옮긴 글을 어르신과 함께 고쳤습니다.',1,3,3]],
+['15:30','3차원 모형이 완성되었습니다. 크기가 맞는지 확인해야 합니다.',['프로그램이 ‘정확함’이라고 표시했습니다. 기준 자를 넣지 않은 것을 나중에 알았습니다.',2,-1,0],['줄자로 열 곳을 재어 견주었습니다.',-1,3,0],['프로그램이 고른 세 곳을 자로 재었습니다.',1,3,0]],
+['17:00','누리집에 올릴 소개 글을 써야 합니다.',['AI가 매끄럽게 썼지만 지어진 때가 틀렸습니다.',3,-2,0],['직접 썼습니다. 조금 길지만 내용이 정확합니다.',-1,2,1],['AI 초안의 사실을 확인하고 어르신 이야기를 넣었습니다.',1,3,2]]]},
+{n:'콘텐츠 기획자',e:'🎬',d:'보는 사람의 마음을 움직이는 영상과 이야기를 짭니다.',s:[
+['09:30','새 영상의 주제를 정해야 합니다.',['AI가 30개를 냈습니다. 어디서 본 듯한 것이 많았습니다.',3,0,-1],['산책하며 떠올렸습니다. 두 개뿐이지만 우리만의 이야기입니다.',-1,0,2],['AI의 30개 가운데 셋을 골라 우리 경험과 섞었습니다.',1,1,3]],
+['11:00','영상에 넣을 통계 숫자가 필요합니다.',['AI가 숫자를 바로 알려 주었습니다. 출처를 찾을 수 없었습니다.',3,-3,0],['공공기관 자료를 직접 찾았습니다.',-1,3,0],['AI에게 찾을 곳을 묻고 원래 자료를 열어 확인했습니다.',1,3,0]],
+['14:00','배경 음악을 골라야 합니다.',['AI로 만든 곡을 넣었습니다. 쓸 수 있는 범위를 확인하지 않았습니다.',3,-2,0],['음악을 하는 친구에게 부탁했습니다. 곡이 장면과 잘 맞았습니다.',-2,2,3],['AI로 분위기를 잡아 보고, 쓸 수 있는 조건을 확인해 골랐습니다.',1,2,1]],
+['16:00','시청자가 “자막이 너무 빨라요”라고 남겼습니다.',['AI가 모든 자막을 똑같이 늦췄습니다. 노래 장면이 어색해졌습니다.',2,0,0],['처음부터 다시 보며 하나씩 맞췄습니다.',-2,3,2],['AI가 빠른 자막을 찾고, 나는 장면에 맞게 고쳤습니다.',1,3,2]],
+['18:00','영상을 공개하기 전 마지막 확인입니다.',['AI가 맞춤법을 고쳤습니다. 얼굴이 나온 행인은 알려 주지 않았습니다.',2,-1,-2],['혼자 끝까지 두 번 보았습니다. 행인의 얼굴을 찾아 가렸습니다.',-1,2,2],['맞춤법은 AI가, 얼굴과 말은 내가 살폈습니다.',1,3,2]]]}];
+const W=['AI에게 맡기기','내가 하기','함께 하기'],M=['시간','정확함','사람 마음'];let S=keep.get('day')||{j:-1,k:0,l:[]};
+const sum=()=>[0,1,2].map(m=>Math.max(0,Math.min(100,50+S.l.reduce((a,x,i)=>a+J[S.j].s[i][2+x][1+m],0)*(m==0?4.5:m==1?3.6:4.6))));
+$('js').append(...J.map((j,i)=>E('button',{cls:'jb',onclick(){S={j:i,k:0,l:[]};go('dy')}},E('span',{textContent:j.e}),E('b',{textContent:j.n}),j.d)));
+function met(v){return M.map((m,i)=>E('div',{cls:'mt'},m,E('div',{cls:'br'},E('i',{css:`width:${v[i]}%`})),Math.round(v[i])))}
+function day(){keep.set('day',S);$('mt').replaceChildren(...met(S.j<0?[50,50,50]:sum()));if(S.j<0)return;const j=J[S.j];$('dn').textContent=`${j.e} ${j.n}의 하루`;if(S.k>=5)return report();const s=j.s[S.k];$('sc').replaceChildren(E('div',{cls:'tm',textContent:s[0]}),E('p',{cls:'big',textContent:s[1]}),E('div',{cls:'op'},W.map((w,x)=>E('button',{textContent:w,onclick(){S.l.push(x);keep.set('day',S);$('mt').replaceChildren(...met(sum()));$('sc').replaceChildren(E('div',{cls:'tm',textContent:s[0]}),E('p',{},E('b',{textContent:W[x]})),E('p',{cls:'msg',css:'font-size:18px',textContent:s[2+x][0]}),E('button',{cls:'h',textContent:S.k<4?'다음 장면':'하루 보고서 보기',onclick(){S.k++;S.k<5?day():(day(),go('rs'))}}))}}))),E('p',{cls:'sub',textContent:`장면 ${S.k+1} / 5`}))}
+function report(){const j=J[S.j],v=sum(),c=[0,1,2].map(x=>S.l.filter(y=>y==x).length),hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));const T=()=>E('table',{cls:'tb'},E('tr',{},['시각','한 일','내 선택','결과'].map(t=>E('th',{textContent:t}))),j.s.map((s,i)=>E('tr',{},E('td',{textContent:s[0]}),E('td',{textContent:s[1]}),E('td',{textContent:W[S.l[i]]}),E('td',{textContent:s[2+S.l[i]][0]}))));
+const H=()=>[E('p',{cls:'big',textContent:`${j.e} ${j.n}`}),E('p',{textContent:`AI에게 맡기기 ${c[0]}번, 내가 하기 ${c[1]}번, 함께 하기 ${c[2]}번. 오늘은 ‘${M[hi]}’을 가장 잘 챙겼고, ‘${M[lo]}’은 내일 더 살펴볼 점입니다.`}),E('div',{css:'max-width:460px'},met(v))];
+$('sc').replaceChildren(E('p',{textContent:'하루를 마쳤습니다.'}),E('button',{cls:'h',textContent:'하루 보고서 보기',onclick:()=>go('rs')}));const I=E('input',{type:'text',css:'width:100%',maxLength:80,placeholder:'다시 산다면 어느 장면을 바꾸고 싶나요? 까닭은?'});
+$('rp').replaceChildren(E('div',{cls:'c'},H()),E('div',{cls:'c'},T()),E('div',{cls:'c'},E('label',{},'나의 한마디',I)),E('div',{cls:'row'},E('button',{cls:'p',textContent:'인쇄',onclick(){printOut(E('h2',{textContent:'직업 24시 하루 보고서'}),...H(),T(),E('p',{textContent:'나의 한마디: '+(I.value||'                                        ')}))}}),E('button',{textContent:'같은 직업 다시 살기',onclick(){S={j:S.j,k:0,l:[]};go('dy')}}),E('button',{textContent:'다른 직업 고르기',onclick(){S={j:-1,k:0,l:[]};go('jp')}})))}
+tabs([['jp','직업 고르기'],['dy','하루 살아 보기'],['rs','하루 보고서']],i=>i=='dy'&&day());if(S.j>=0){if(S.l.length>S.k)S.k=S.l.length;day()}
+</script>
+</body></html>

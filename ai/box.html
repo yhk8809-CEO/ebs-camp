@@ -1,0 +1,230 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 실험 상자 · EBS AI 캠프</title>
+<style>
+:root{--n:#2f3b69;--g:#86c440;--s:#35b6ee;--r:#bf471f;--o:#f5a94a;--l:#eef7fd}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 'NanumBarunGothic','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#231f20;background:#f6f8fb;word-break:keep-all;padding-bottom:120px}
+header{background:var(--n);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}header h1{font-size:21px;margin:0}header span{font-size:13px;opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-bottom:1px solid #dde3ea;position:sticky;top:0;z-index:5}
+button{font:inherit;border:0;border-radius:9px;padding:8px 14px;background:#e6ebf2;color:#231f20;cursor:pointer}button:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--o)}
+button.p{background:var(--s);color:#04283a;font-weight:700}button.d{background:var(--n);color:#fff}nav button[aria-selected=true]{background:var(--n);color:#fff}
+main{max-width:1160px;margin:0 auto;padding:18px 20px}section{display:none}section.on{display:block}h2{color:var(--r);font-size:22px;margin:4px 0 4px}h3{font-size:17px;margin:14px 0 6px}.sub{color:#555;margin:0 0 14px}
+.g{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px}@media(max-width:800px){.g{grid-template-columns:1fr}}
+.c{background:#fff;border:1px solid #dde3ea;border-radius:14px;padding:14px;margin-bottom:12px}
+video,canvas.view{width:100%;border-radius:10px;background:#fff;border:1px solid #cfd8e2;display:block}canvas#pad{touch-action:none;cursor:crosshair}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}input[type=text],textarea,select{font:inherit;border:1px solid #b9c6d3;border-radius:8px;padding:7px 9px;background:#fff}textarea{width:100%;min-height:120px}
+.cls{display:grid;grid-template-columns:26px 1fr auto auto;gap:8px;align-items:center;margin:7px 0}.cls input{width:100%;min-width:0}.num{width:26px;height:26px;border-radius:50%;background:var(--n);color:#fff;text-align:center;line-height:26px;font-size:14px}
+.cnt{min-width:52px;text-align:right;color:#555}.bar{height:26px;background:#e9eef4;border-radius:7px;position:relative;overflow:hidden;margin:6px 0}.bar i{position:absolute;inset:0 auto 0 0;background:#9bdcf8}.bar i.t{background:var(--g)}.bar b{position:absolute;left:10px;line-height:26px;font-size:15px}.bar em{position:absolute;right:10px;line-height:26px;font-style:normal;font-size:14px}
+.msg{padding:9px 12px;border-radius:9px;background:var(--l);margin:8px 0}.msg.w{background:#fff3df}table{border-collapse:collapse;background:#fff}td,th{border:1px solid #cfd8e2;padding:5px 10px;text-align:center;font-size:15px}th{background:#eef2f7}td.ok{background:#e3f3cf;font-weight:700}
+#bot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--g);display:flex;gap:18px;align-items:center;padding:8px 20px;z-index:9;flex-wrap:wrap}#face{width:82px;height:82px;border-radius:12px;background:#1a2340;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:8px;flex:none}#face i{background:#39415f;border-radius:3px}#face i.on{background:#ff4b3e}
+#gate{width:84px;height:56px;flex:none}#out{flex:1;min-width:220px}#gen{font-size:19px;line-height:1.75;min-height:90px}pre{background:#1e2740;color:#e8eefb;padding:12px;border-radius:10px;overflow:auto;font:14px/1.5 Consolas,monospace}.tree{font-size:15px;line-height:1.8;white-space:pre-wrap}#clock{font-size:92px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--n);line-height:1.2}
+#own{background:#22283c;color:#fff;font-size:12.6px;line-height:1.4;padding:6px 14px;text-align:center;flex-basis:100%;margin:0 -20px -8px}#own b{color:#ffd34d}.g>*{min-width:0}body{padding-bottom:165px}</style></head><body>
+<header><h1>AI 실험 상자</h1><span>인터넷·회원 가입·설치 없이 이 컴퓨터 안에서만 움직입니다. 사진과 소리는 어디로도 보내지 않으며, 창을 닫으면 지워집니다.</span></header>
+<nav role="tablist" id="nav"></nav><main>
+<section id="eye"><h2>AI의 눈 · 그림과 사진 알아보기</h2><p class="sub">종류마다 예시를 모아 가르친 뒤, 처음 보는 것을 보여 주고 맞히는지 시험합니다.</p><div class="g"><div>
+<div class="row"><button id="mPad" class="d">그림판</button><button id="mCam">카메라</button><label><button id="mFile">사진 파일</button><input id="file" type="file" accept="image/*" multiple hidden></label></div>
+<canvas id="pad" class="view" width="400" height="400" aria-label="그림판"></canvas><video id="cam" autoplay playsinline muted hidden></video><canvas id="pic" class="view" width="400" height="400" hidden></canvas>
+<div class="row"><button id="clr">그림 지우기</button><button id="undo">마지막 예시 빼기</button></div><div class="msg" id="eMsg">그림을 그리고, 오른쪽에서 알맞은 종류의 <b>모으기</b>를 누르세요. 종류마다 10장 이상이 좋아요.</div></div>
+<div><div class="c"><h3>1. 가르칠 종류와 예시</h3><div id="ecl"></div><div class="row"><button id="eAdd">종류 더하기</button><button id="eTrain" class="p">2. 가르치기</button><button id="eReset">처음부터</button></div></div>
+<div class="c"><h3>3. AI의 생각</h3><div id="eBars">아직 배우지 않았어요.</div><div class="row"><button id="eGuess" class="p">지금 것 맞혀 봐</button><label><input type="checkbox" id="eSend"> 로봇에게 결과 보내기</label></div>
+<div class="row"><label>확신이 <input type="range" id="thr" min="30" max="95" value="60"> <b id="thrv">60</b>% 이상일 때만 대답하기</label></div></div>
+<div class="c"><h3>4. 시험 기록표</h3><p class="sub">새 것을 보여 주고, 진짜 정답의 단추를 누르면 AI의 대답과 함께 기록됩니다.</p><div class="row" id="eTruth"></div><div id="eConf"></div></div></div></div></section>
+<section id="ear"><h2>AI의 귀 · 소리 알아듣기</h2><p class="sub">1초짜리 소리를 종류마다 8번 이상 모아 가르칩니다. ‘조용함’도 한 종류로 넣으면 더 똑똑해져요.</p><div class="g"><div class="c"><canvas id="spec" class="view" width="400" height="220"></canvas><div class="row"><button id="aOn" class="d">마이크 켜기</button><button id="aGuess" class="p">1초 듣고 맞혀 봐</button></div><label><input type="checkbox" id="aSend"> 로봇에게 결과 보내기</label><div class="msg" id="aMsg">마이크를 켜면 소리의 모양이 보여요. 소리는 녹음 파일로 남지 않고, 24칸짜리 숫자로만 바뀝니다.</div></div>
+<div><div class="c"><h3>종류와 예시</h3><div id="acl"></div><div class="row"><button id="aAdd">종류 더하기</button><button id="aTrain" class="p">가르치기</button></div></div><div class="c"><h3>AI의 생각</h3><div id="aBars">아직 배우지 않았어요.</div></div></div></div></section>
+<section id="word"><h2>AI의 말 · 다음 낱말 이어 말하기</h2><p class="sub">대화하는 AI의 바탕 원리를 아주 작게 줄인 실험입니다. 읽은 글에서 “이 낱말 다음에 무엇이 자주 나왔나”만 세어 글을 만듭니다.</p><div class="g"><div class="c"><h3>1. 읽힐 글</h3><textarea id="corp" style="min-height:260px"></textarea><div class="row"><button id="wLearn" class="p">읽히기</button><select id="wOrd"><option value="1">앞 낱말 1개 보기</option><option value="2">앞 낱말 2개 보기</option></select></div><div class="msg" id="wMsg"></div></div>
+<div><div class="c"><h3>2. 다음 낱말 고르기</h3><div class="row"><input type="text" id="wStart" value="로봇은"><button id="wNext">후보 보기</button></div><div id="wCand"></div></div><div class="c"><h3>3. 글 만들기</h3><div class="row"><label>자유로움 <input type="range" id="temp" min="1" max="30" value="10"> <b id="tempv">1.0</b></label><button id="wGen" class="p">이어서 써 봐</button></div><div id="gen" class="msg"></div><p class="sub">자유로움이 낮으면 늘 비슷한 말을, 높으면 뜻밖의 말을 고릅니다. AI는 ‘사실인지’가 아니라 ‘이어질 만한지’를 봅니다.</p></div></div></div></section>
+<section id="tree"><h2>AI의 판단 · 표에서 규칙 찾기</h2><p class="sub">표의 앞쪽 칸(단서)으로 마지막 칸(정답)을 맞히는 규칙을 컴퓨터가 스스로 찾습니다.</p><div class="g"><div class="c"><div class="row"><select id="tSel"></select><button id="tLoad">예시 표 넣기</button></div><textarea id="tData" style="min-height:320px;font-family:Consolas,monospace;white-space:pre"></textarea><p class="sub">쉼표로 칸을 나눕니다. 첫 줄은 칸 이름, 마지막 칸은 정답입니다. 이름·연락처 같은 개인정보는 넣지 않습니다.</p></div>
+<div><div class="c"><div class="row"><label>질문 깊이 <input type="range" id="tDep" min="1" max="8" value="2"> <b id="tDepv">2</b></label><label>시험용으로 남길 비율 <select id="tHold"><option value="0">0%</option><option value="0.3" selected>30%</option></select></label><button id="tTrain" class="p">규칙 찾기</button></div><div id="tRes"></div></div><div class="c"><h3>찾아낸 규칙</h3><div id="tTree" class="tree"></div></div></div></div></section>
+<section id="ask"><h2>질문 조립기 · 좋은 부탁 다섯 조각</h2><p class="sub">조각을 채우면 부탁하는 글이 완성됩니다. 복사해서 학교에서 허용한 AI에 붙이거나, 선생님 화면에서 함께 써 보세요.</p><div class="g"><div class="c" id="askF"></div><div class="c"><h3>완성된 부탁</h3><div class="msg" id="askO" style="white-space:pre-wrap;min-height:160px"></div><div class="row"><button id="askC" class="p">복사하기</button><span id="askM"></span></div><h3>보내기 전에</h3><label><input type="checkbox"> 이름·학교·연락처·얼굴 사진이 없어요.</label><br><label><input type="checkbox"> 답을 확인할 방법을 정했어요.</label><br><label><input type="checkbox"> AI의 도움을 받았다고 밝힐 거예요.</label></div></div></section>
+<section id="robot"><h2>로봇 연결 · 생각을 움직임으로</h2><p class="sub">아래쪽 화면 로봇은 늘 움직입니다. micro:bit(마이크로비트)를 USB로 연결하면 진짜 로봇도 같은 신호를 받습니다.</p><div class="g"><div class="c"><h3>연결하기</h3><p class="sub">크롬·엣지가 있는 컴퓨터에서 됩니다. micro:bit에는 아래 프로그램이 미리 들어 있어야 합니다.</p><div class="row"><button id="rCon" class="p">micro:bit 연결</button><span id="rSt">연결 안 됨</span></div><h3>신호 시험</h3><div class="row" id="rBtn"></div><p class="sub">신호는 숫자 한 줄입니다. 1~4는 종류 번호, 0은 ‘잘 모르겠어요’입니다.</p></div>
+<div class="c"><h3>micro:bit 프로그램 (MakeCode 자바스크립트)</h3><pre id="mk"></pre><div class="row"><button id="mkC">프로그램 복사</button></div></div></div></section>
+<section id="time"><h2>해커톤 시계</h2><div class="c"><div id="clock" role="timer">10:00</div><div class="row" style="justify-content:center" id="tb"></div><div class="row" style="justify-content:center"><button id="tGo" class="p">시작 / 멈춤</button><button id="tRe">되돌리기</button></div></div></section>
+</main>
+<div id="bot"><div id="face" aria-label="로봇 얼굴"></div><svg id="gate" viewBox="0 0 84 56"><path d="M4 52h76" stroke="#2f3b69" stroke-width="4"/><g id="arm" style="transform-origin:42px 50px;transition:transform .35s"><path d="M42 50V10" stroke="#f5a94a" stroke-width="7" stroke-linecap="round"/></g><circle cx="42" cy="50" r="6" fill="#2f3b69"/></svg><div id="out"><b>화면 로봇</b><br><span id="say">신호를 기다리고 있어요.</span></div><label><input type="checkbox" id="snd"> 소리 켜기</label><div id="own">저작권과 사용권: <b>EBS꿈의지도</b> · 이 앱을 사용하려면 <b>EBS꿈의지도의 허락</b>이 필요합니다.</div></div>
+
+<script>
+'use strict';const $=i=>document.getElementById(i),E=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x in e?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+const TABS=[['eye','눈'],['ear','귀'],['word','말'],['tree','판단'],['ask','질문'],['robot','로봇'],['time','시계']];
+function tab(k){TABS.forEach(([i])=>{$(i).classList.toggle('on',i===k);$('n_'+i).setAttribute('aria-selected',i===k)});if(k!=='eye')stopCam()}
+TABS.forEach(([i,t])=>$('nav').append(E('button',{id:'n_'+i,role:'tab',textContent:t,onclick:()=>tab(i)})));
+/* ---- 배우는 부분: 소프트맥스 회귀 ---- */
+function train(X,Y,k){const n=X.length,d=X[0].length,mu=new Float32Array(d),sd=new Float32Array(d);for(const x of X)for(let j=0;j<d;j++)mu[j]+=x[j]/n;for(const x of X)for(let j=0;j<d;j++)sd[j]+=(x[j]-mu[j])**2/n;let av=0;for(let j=0;j<d;j++){sd[j]=Math.sqrt(sd[j]);av+=sd[j]/d}
+ for(let j=0;j<d;j++)sd[j]=1/((sd[j]+av*.5+1e-6)*Math.sqrt(d));const Z=X.map(x=>x.map((v,j)=>(v-mu[j])*sd[j])),W=Array.from({length:k},()=>new Float32Array(d)),b=new Float32Array(k),m={mu,sd,W,b,k};const c=new Array(k).fill(0);Y.forEach(y=>c[y]++);
+ for(let t=0;t<260;t++){const lr=6/(1+t/200),G=W.map(()=>new Float32Array(d)),gb=new Float32Array(k);for(let i=0;i<n;i++){const p=soft(W.map((w,q)=>{let s=b[q];const z=Z[i];for(let j=0;j<d;j++)s+=w[j]*z[j];return s}));for(let q=0;q<k;q++){const e=(p[q]-(q===Y[i]?1:0))/n,g=G[q],z=Z[i];gb[q]+=e;for(let j=0;j<d;j++)g[j]+=e*z[j]}}for(let q=0;q<k;q++){b[q]-=lr*.2*gb[q];for(let j=0;j<d;j++)W[q][j]-=lr*(G[q][j]+.0015*W[q][j])}}return m}
+const soft=s=>{const M=Math.max(...s),e=s.map(v=>Math.exp(v-M)),t=e.reduce((a,b)=>a+b);return e.map(v=>v/t)};
+function pred(m,x){return soft(m.W.map((w,q)=>{let s=m.b[q];for(let j=0;j<w.length;j++)s+=w[j]*(x[j]-m.mu[j])*m.sd[j];return s}))}
+/* ---- 종류 목록(눈·귀 함께 씀) ---- */
+class Set_{constructor(id,names){this.id=id;this.n=names;this.X=[];this.Y=[];this.m=null;this.draw()}
+ draw(){const el=$(this.id);el.replaceChildren();this.n.forEach((t,i)=>el.append(E('div',{className:'cls'},E('span',{className:'num',textContent:i+1}),E('input',{type:'text',value:t,'aria-label':(i+1)+'번 이름',onchange:e=>{this.n[i]=e.target.value||('종류 '+(i+1));this.after&&this.after()}}),E('span',{className:'cnt',textContent:this.Y.filter(y=>y===i).length+'개'}),E('button',{className:'p',textContent:'모으기',onclick:()=>this.grab(i)}))));this.after&&this.after()}
+ add(x,i){this.X.push(x);this.Y.push(i);this.draw()}
+ more(){if(this.n.length<4){this.n.push('종류 '+(this.n.length+1));this.m=null;this.draw()}}
+ fit(){const c=this.n.map((_,i)=>this.Y.filter(y=>y===i).length);if(c.some(v=>v<3))return'종류마다 예시가 3개 이상 있어야 가르칠 수 있어요.';this.m=train(this.X,this.Y,this.n.length);let ok=0;this.X.forEach((x,i)=>{const p=pred(this.m,x);if(p.indexOf(Math.max(...p))===this.Y[i])ok++});return`다 배웠어요. 배운 예시 ${this.X.length}개 가운데 ${ok}개를 맞혀요. 이제 처음 보는 것으로 시험해 보세요.`+(Math.max(...c)>=3*Math.min(...c)?' 그런데 예시 수가 한쪽으로 많이 기울어 있어요!':'')}}
+function bars(el,names,p,thr){el.replaceChildren();const M=Math.max(...p);names.forEach((t,i)=>el.append(E('div',{className:'bar'},E('i',{className:p[i]===M&&M>=thr?'t':'',style:`width:${(p[i]*100).toFixed(0)}%`}),E('b',{textContent:t}),E('em',{textContent:(p[i]*100).toFixed(0)+'%'}))));el.append(E('div',{className:'msg'+(M<thr?' w':''),textContent:M<thr?'잘 모르겠어요. 확신이 부족해요.':`“${names[p.indexOf(M)]}”인 것 같아요.`}))}
+/* ---- 눈 ---- */
+let mode='pad',stream=null,live=0;const pad=$('pad'),pc=pad.getContext('2d'),pic=$('pic'),cam=$('cam');
+const clr=()=>{pc.fillStyle='#fff';pc.fillRect(0,0,400,400)};clr();let dn=null;
+const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*400/r.height]};
+pad.onpointerdown=e=>{dn=pos(e);try{pad.setPointerCapture(e.pointerId)}catch(_){ }};pad.onpointermove=e=>{if(!dn)return;const q=pos(e);pc.strokeStyle='#111';pc.lineWidth=11;pc.lineCap='round';pc.beginPath();pc.moveTo(...dn);pc.lineTo(...q);pc.stroke();dn=q};pad.onpointerup=pad.onpointercancel=()=>dn=null;$('clr').onclick=clr;
+const tmp=E('canvas',{width:64,height:64}),tc=tmp.getContext('2d',{willReadFrequently:true});
+function look(){tc.fillStyle='#fff';tc.fillRect(0,0,64,64);if(mode==='pad'){const D=pc.getImageData(0,0,400,400).data;let a=400,b=400,c=0,d=0;for(let y=0;y<400;y+=2)for(let x=0;x<400;x+=2)if(D[(y*400+x)*4]<128){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}if(c<=a)return null;const s=Math.max(c-a,d-b)+30,cx=(a+c)/2,cy=(b+d)/2;tc.drawImage(pad,cx-s/2,cy-s/2,s,s,0,0,64,64)}else{const v=mode==='cam'?cam:pic,w=v.videoWidth||v.width,h=v.videoHeight||v.height;if(!w)return null;const s=Math.min(w,h);tc.drawImage(v,(w-s)/2,(h-s)/2,s,s,0,0,64,64)}return feat(tc.getImageData(0,0,64,64).data)}
+function feat(D){const g=new Float32Array(4096);for(let i=0;i<4096;i++)g[i]=(D[i*4]*.3+D[i*4+1]*.59+D[i*4+2]*.11)/255;const f=[];const H=new Float32Array(8*8*8);for(let y=1;y<63;y++)for(let x=1;x<63;x++){const dx=g[y*64+x+1]-g[y*64+x-1],dy=g[y*64+64+x]-g[y*64-64+x],m=Math.hypot(dx,dy);if(m<.04)continue;const a=((Math.atan2(dy,dx)+Math.PI)/Math.PI*8|0)%8;const u=x/8-.5,v=y/8-.5,x0=Math.floor(u),y0=Math.floor(v);for(const[i,wx]of[[x0,1-(u-x0)],[x0+1,u-x0]])for(const[j,wy]of[[y0,1-(v-y0)],[y0+1,v-y0]])if(i>=0&&i<8&&j>=0&&j<8)H[(j*8+i)*8+a]+=m*wx*wy}let n=0;for(const v of H)n+=v*v;n=Math.sqrt(n)+1e-3;for(const v of H)f.push(Math.sqrt(v/n));for(let j=0;j<4;j++)for(let i=0;i<4;i++){let r=0,q=0,b=0;for(let y=0;y<16;y++)for(let x=0;x<16;x++){const o=((j*16+y)*64+i*16+x)*4;r+=D[o];q+=D[o+1];b+=D[o+2]}const s=(r+q+b)/3+1;f.push(r/65280*.3,(r/s-1)*.6,(b/s-1)*.6)}return f}
+const eye=new Set_('ecl',['동그라미','세모']);let conf=[];
+eye.after=()=>{const t=$('eTruth');t.replaceChildren(...eye.n.map((q,i)=>E('button',{textContent:'정답: '+q,onclick:()=>judge(i)})));showConf()};eye.after();
+eye.grab=i=>{const x=look();if(!x){$('eMsg').textContent='먼저 그림을 그리거나 사진을 보여 주세요.';return}eye.add(x,i);if(mode==='pad')clr();$('eMsg').textContent=`“${eye.n[i]}” 예시를 모았어요. 모양·크기·방향을 바꿔 가며 더 모아 보세요.`};
+$('eAdd').onclick=()=>eye.more();$('undo').onclick=()=>{eye.X.pop();eye.Y.pop();eye.draw()};$('eReset').onclick=()=>{eye.X=[];eye.Y=[];eye.m=null;conf=[];eye.draw();$('eBars').textContent='아직 배우지 않았어요.'};
+$('eTrain').onclick=()=>{$('eMsg').textContent='배우는 중…';setTimeout(()=>{$('eMsg').textContent=eye.fit();if(eye.m){conf=[];showConf();if(mode==='cam')loop()}},30)};
+const thr=()=>+$('thr').value/100;$('thr').oninput=()=>$('thrv').textContent=$('thr').value;let last=[];
+function guess(){if(!eye.m){$('eMsg').textContent='먼저 가르치기를 눌러 주세요.';return null}const x=look();if(!x)return null;const p=pred(eye.m,x);bars($('eBars'),eye.n,p,thr());return p}
+$('eGuess').onclick=()=>{const p=guess();if(p&&$('eSend').checked)send(pick(p),eye.n)};const pick=p=>{const M=Math.max(...p);return M>=thr()?p.indexOf(M)+1:0};
+function loop(){if(live)return;live=setInterval(()=>{if(mode!=='cam'||!eye.m){clearInterval(live);live=0;return}const p=guess();if(!p)return;last.push(pick(p));last=last.slice(-4);if($('eSend').checked&&last.length===4&&last.every(v=>v===last[0]))send(last[0],eye.n)},180)}
+function judge(i){const p=guess();if(!p)return;conf.push([i,pick(p)-1]);showConf();if(mode==='pad')clr()}
+function showConf(){const el=$('eConf');if(!el)return;if(!conf.length){el.textContent='아직 시험 기록이 없어요.';return}const K=eye.n.length,T=E('table');T.append(E('tr',{},E('th',{textContent:'정답 ＼ AI의 대답'}),...eye.n.map(t=>E('th',{textContent:t})),E('th',{textContent:'모르겠음'})));for(let i=0;i<K;i++)T.append(E('tr',{},E('th',{textContent:eye.n[i]}),...[...eye.n.keys(),-1].map(j=>E('td',{className:i===j?'ok':'',textContent:conf.filter(c=>c[0]===i&&c[1]===j).length}))));const ok=conf.filter(c=>c[0]===c[1]).length;const S=eye.n.map((t,i)=>{const tp=conf.filter(c=>c[0]===i&&c[1]===i).length,a=conf.filter(c=>c[1]===i).length,b=conf.filter(c=>c[0]===i).length;return`${t}: 정밀도 ${a?Math.round(tp/a*100)+'%':'-'} · 재현율 ${b?Math.round(tp/b*100)+'%':'-'}`});el.replaceChildren(T,E('p',{innerHTML:`<b>${conf.length}번 가운데 ${ok}번 맞음 · 정확도 ${Math.round(ok/conf.length*100)}%</b>`}),E('p',{className:'sub',textContent:S.join('   /   ')}),E('button',{textContent:'기록 지우기',onclick:()=>{conf=[];showConf()}}))}
+function setMode(m){if(m!=='cam')stopCam();mode=m;pad.hidden=m!=='pad';cam.hidden=m!=='cam';pic.hidden=m!=='file';for(const[b,k]of[['mPad','pad'],['mCam','cam'],['mFile','file']])$(b).className=k===m?'d':''}
+$('mPad').onclick=()=>setMode('pad');$('mCam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});cam.srcObject=stream;setMode('cam');$('eMsg').textContent='물건을 화면 가운데에 보여 주세요. 얼굴 대신 물건·그림·손 모양을 씁니다.';if(eye.m)loop()}catch(e){$('eMsg').textContent='카메라를 쓸 수 없어요. 그림판이나 사진 파일로 해 보세요. ('+e.name+')'}};
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null;if(mode==='cam')setMode('pad')}}
+$('mFile').onclick=e=>{e.preventDefault();$('file').click()};let q=[];$('file').onchange=e=>{q=[...e.target.files];nextPic();e.target.value=''};
+function nextPic(){const f=q.shift();if(!f)return;const im=new Image();im.onload=()=>{const c=pic.getContext('2d'),s=Math.min(im.width,im.height);c.fillStyle='#fff';c.fillRect(0,0,400,400);c.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);URL.revokeObjectURL(im.src);setMode('file');$('eMsg').textContent=`사진을 불러왔어요. 남은 사진 ${q.length}장. 모으기를 누르면 다음 사진이 나옵니다.`};im.src=URL.createObjectURL(f)}
+const g0=eye.grab;eye.grab=i=>{g0(i);if(mode==='file')nextPic()};
+/* ---- 귀 ---- */
+let ac=null,an=null;const ear=new Set_('acl',['조용함','박수']);$('aAdd').onclick=()=>ear.more();
+$('aOn').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ac=new AudioContext();an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=0;ac.createMediaStreamSource(s).connect(an);$('aOn').textContent='마이크 켜짐';draw()}catch(e){$('aMsg').textContent='마이크를 쓸 수 없어요. ('+e.name+')'}};
+function bands(){const d=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(d);const o=[];for(let i=0;i<24;i++){const a=Math.floor(2*Math.pow(120,i/24)),b=Math.max(a+1,Math.floor(2*Math.pow(120,(i+1)/24)));let s=0;for(let j=a;j<b;j++)s+=Math.max(-100,d[j]);o.push((s/(b-a)+100)/100)}return o}
+function draw(){if(!an)return;const c=$('spec').getContext('2d'),b=bands();c.fillStyle='#fff';c.fillRect(0,0,400,220);b.forEach((v,i)=>{c.fillStyle='#35b6ee';c.fillRect(i*16.6+1,220-v*210,14,v*210)});requestAnimationFrame(draw)}
+function hear(){return new Promise(r=>{const F=[];const t=setInterval(()=>{F.push(bands());if(F.length>=30){clearInterval(t);const o=[];const e=F.map(f=>f.reduce((a,b)=>a+b)),pk=e.indexOf(Math.max(...e));for(let i=0;i<24;i++){let s=0,m=0;F.forEach(f=>{s+=f[i]/30;m=Math.max(m,f[i])});o.push(s,m,F[pk][i])}const av=e.reduce((a,b)=>a+b)/30;o.push(e.filter(v=>v>av*1.15).length/30);r(o)}},33)})}
+ear.grab=async i=>{if(!an){$('aMsg').textContent='먼저 마이크를 켜 주세요.';return}$('aMsg').textContent='듣는 중… 지금 소리를 내세요!';ear.add(await hear(),i);$('aMsg').textContent=`“${ear.n[i]}” 소리를 모았어요.`};
+$('aTrain').onclick=()=>$('aMsg').textContent=ear.fit();$('aGuess').onclick=async()=>{if(!an||!ear.m){$('aMsg').textContent='마이크를 켜고 가르치기를 먼저 해 주세요.';return}$('aMsg').textContent='듣는 중…';const p=pred(ear.m,await hear());bars($('aBars'),ear.n,p,thr());$('aMsg').textContent='다 들었어요.';if($('aSend').checked)send(pick(p),ear.n)};
+/* ---- 말 ---- */
+$('corp').value=`로봇은 아침마다 도서관 문을 열어요.
+로봇은 책을 좋아해요.
+로봇은 책을 제자리에 꽂아요.
+로봇은 친구를 만나면 손을 흔들어요.
+친구를 만나면 기분이 좋아요.
+도서관 문을 열면 햇살이 들어와요.
+햇살이 들어와요 하고 고양이가 말해요.
+고양이가 책을 베고 잠들어요.
+고양이가 창가에서 노래를 불러요.
+우리는 로봇과 노래를 불러요.
+우리는 책을 읽고 이야기를 만들어요.
+이야기를 만들면 로봇은 그림을 그려요.
+그림을 그려요 하고 우리는 말해요.
+그림을 벽에 붙이면 친구들이 웃어요.
+친구들이 웃으면 로봇은 춤을 춰요.`;
+let NG=null;const toks=t=>t.split(/\n+/).map(l=>l.trim().split(/\s+/).filter(Boolean)).filter(l=>l.length);
+function learn(){const n=+$('wOrd').value,M={};let c=0;for(const l of toks($('corp').value)){const L=[...l,'⏹'];c+=l.length;for(let i=0;i<L.length;i++)for(let k=1;k<=n;k++){if(i<k)continue;const key=L.slice(i-k,i).join(' ');(M[key]??={})[L[i]]=(M[key][L[i]]||0)+1}}NG={n,M,c};$('wMsg').textContent=`낱말 ${c}개를 읽고, 앞뒤 짝 ${Object.keys(M).length}가지를 기억했어요.`}
+function cand(w){for(let k=Math.min(NG.n,w.length);k>0;k--){const o=NG.M[w.slice(-k).join(' ')];if(o){const t=Object.values(o).reduce((a,b)=>a+b);return Object.entries(o).map(([a,b])=>[a,b/t]).sort((a,b)=>b[1]-a[1])}}return null}
+$('wLearn').onclick=learn;$('wOrd').onchange=learn;$('temp').oninput=()=>$('tempv').textContent=($('temp').value/10).toFixed(1);
+$('wNext').onclick=()=>{const c=cand($('wStart').value.trim().split(/\s+/)),el=$('wCand');el.replaceChildren();if(!c){el.append(E('div',{className:'msg w',textContent:'읽은 글에 없는 낱말이라 다음 말을 못 골라요.'}));return}c.slice(0,6).forEach(([t,p])=>el.append(E('div',{className:'bar'},E('i',{style:`width:${p*100}%`}),E('b',{textContent:t==='⏹'?'(여기서 끝)':t}),E('em',{textContent:Math.round(p*100)+'%'}))))};
+function gen(){const w=$('wStart').value.trim().split(/\s+/),T=$('temp').value/10;for(let i=0;i<24;i++){const c=cand(w);if(!c)break;const q=c.map(([,p])=>Math.pow(p,1/T)),s=q.reduce((a,b)=>a+b);let r=Math.random()*s,j=0;while((r-=q[j])>0&&j<c.length-1)j++;if(c[j][0]==='⏹')break;w.push(c[j][0])}return w.join(' ')}
+$('wGen').onclick=()=>$('gen').textContent=gen();learn();
+/* ---- 판단 ---- */
+const DS={'분리배출 표시 (중)':`무게g,투명한가,찌그러지나,소리,정답
+18,예,예,바스락,페트
+22,예,예,바스락,페트
+15,예,예,바스락,페트
+27,예,예,바스락,페트
+20,아니오,예,바스락,페트
+14,아니오,예,깡깡,캔
+16,아니오,예,깡깡,캔
+28,아니오,아니오,깡깡,캔
+31,아니오,아니오,깡깡,캔
+15,아니오,예,깡깡,캔
+180,예,아니오,챙챙,유리
+210,예,아니오,챙챙,유리
+240,아니오,아니오,챙챙,유리
+195,예,아니오,챙챙,유리
+260,아니오,아니오,챙챙,유리
+9,아니오,예,바스락,종이
+12,아니오,예,바스락,종이
+25,아니오,예,바스락,종이
+40,아니오,예,툭툭,종이
+33,아니오,예,툭툭,종이`,'열람실 자리 (고)':`소리dB,이용자수,시간대,창가,집중도
+38,12,오전,예,높음
+41,15,오전,아니오,낮음
+44,20,오전,예,높음
+47,22,오후,예,높음
+52,35,오후,아니오,높음
+55,38,오후,예,낮음
+49,30,오후,아니오,낮음
+43,18,저녁,아니오,높음
+46,24,저녁,예,높음
+51,28,저녁,아니오,낮음
+57,41,오후,예,낮음
+39,10,오전,아니오,높음
+42,26,오후,예,높음
+50,21,오전,아니오,높음
+53,33,저녁,예,낮음
+48,31,오후,예,높음
+45,29,저녁,아니오,높음
+40,14,저녁,예,높음
+54,27,오후,아니오,낮음
+56,36,저녁,예,높음
+47,19,오전,예,높음
+58,40,오후,아니오,낮음
+44,23,저녁,예,높음
+50,34,오후,아니오,낮음`,'우리 반 간식 (초)':`온도,날씨,활동,간식
+31,맑음,많음,아이스크림
+29,맑음,많음,아이스크림
+30,흐림,적음,아이스크림
+27,맑음,많음,아이스크림
+12,비,적음,군고구마
+8,흐림,많음,군고구마
+5,맑음,적음,군고구마
+10,맑음,많음,군고구마
+19,비,적음,과일
+21,맑음,많음,과일
+18,흐림,적음,과일
+22,흐림,많음,과일`};
+$('tSel').append(...Object.keys(DS).map(k=>E('option',{textContent:k})));$('tLoad').onclick=()=>$('tData').value=DS[$('tSel').value];$('tLoad').click();$('tDep').oninput=()=>$('tDepv').textContent=$('tDep').value;
+const gini=R=>{const c={};R.forEach(r=>c[r.at(-1)]=(c[r.at(-1)]||0)+1);return 1-Object.values(c).reduce((a,b)=>a+(b/R.length)**2,0)},major=R=>{const c={};R.forEach(r=>c[r.at(-1)]=(c[r.at(-1)]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]};
+function grow(R,H,num,d){const o={n:R.length,a:major(R)};if(!d||gini(R)===0)return o;let B=null;for(let j=0;j<H.length-1;j++){const v=[...new Set(R.map(r=>r[j]))];const cs=num[j]?v.map(Number).sort((a,b)=>a-b).slice(1).map((x,i,A)=>(x+(i?A[i-1]:Math.min(...v.map(Number))))/2):v.length>1?v:[];for(const c of cs){const t=r=>num[j]?+r[j]<c:r[j]===c,L=R.filter(t),Q=R.filter(r=>!t(r));if(!L.length||!Q.length)continue;const g=gini(R)-(L.length*gini(L)+Q.length*gini(Q))/R.length;if(g>1e-9&&(!B||g>B.g+1e-9))B={g,j,c,t,L,Q}}}if(!B)return o;return{...o,j:B.j,c:B.c,t:B.t,num:num[B.j],y:grow(B.L,H,num,d-1),no:grow(B.Q,H,num,d-1)}}
+const run=(T,r)=>T.t?run(T.t(r)?T.y:T.no,r):T.a;function txt(T,H,p=''){if(!T.t)return`→ ${T.a} (${T.n}줄)\n`;const s=T.num?`‘${H[T.j]}’ 값이 ${+T.c.toFixed(1)}보다 작은가?`:`‘${H[T.j]}’ 칸이 “${T.c}”인가?`;return`${s}\n${p}  ├ 예  ${txt(T.y,H,p+'  │  ')}${p}  └ 아니오  ${txt(T.no,H,p+'      ')}`}
+$('tTrain').onclick=()=>{const L=$('tData').value.trim().split(/\n/).map(l=>l.split(',').map(s=>s.trim())),H=L[0],R=L.slice(1).filter(r=>r.length===H.length);if(R.length<4){$('tRes').textContent='줄이 너무 적어요.';return}const num=H.map((_,j)=>R.every(r=>r[j]!==''&&!isNaN(r[j])));const h=+$('tHold').value,te=h?R.filter((_,i)=>i%3===2):[],tr=h?R.filter((_,i)=>i%3!==2):R;const T=grow(tr,H,num,+$('tDep').value),ac=S=>S.filter(r=>run(T,r)===r.at(-1)).length;$('tTree').textContent=txt(T,H);$('tRes').innerHTML=`<div class="msg"><b>배운 줄</b> ${tr.length}개 가운데 ${ac(tr)}개 맞음 (${Math.round(ac(tr)/tr.length*100)}%)`+(te.length?`<br><b>처음 보는 줄</b> ${te.length}개 가운데 ${ac(te)}개 맞음 (${Math.round(ac(te)/te.length*100)}%)`:'')+'</div>'};
+/* ---- 질문 ---- */
+const Q=[['역할','누구처럼 답할까요?','초등학생에게 설명하는 과학 선생님'],['할 일','무엇을 해 달라고 할까요?','무지개가 생기는 까닭을 설명해 줘'],['상황','AI가 알아야 할 형편은?','발표 시간은 1분이고 그림을 함께 보여 줄 거야'],['모양','어떤 모양으로 받을까요?','세 문장, 쉬운 낱말로'],['확인','어떻게 확인하게 할까요?','확실하지 않은 내용은 “확인 필요”라고 표시해 줘']];
+const ask=()=>{const v=Q.map((_,i)=>$('q'+i).value.trim());$('askO').textContent=[v[0]&&`너는 ${v[0]}이야.`,v[1]&&v[1]+'.',v[2]&&`상황: ${v[2]}.`,v[3]&&`답의 모양: ${v[3]}.`,v[4]&&v[4]+'.'].filter(Boolean).join('\n')};
+Q.forEach(([a,b,c],i)=>$('askF').append(E('h3',{textContent:`${i+1}. ${a}`}),E('input',{type:'text',id:'q'+i,value:c,placeholder:b,'aria-label':a,style:'width:100%',oninput:ask})));ask();
+async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch(_){const x=E('textarea',{value:t});document.body.append(x);x.select();document.execCommand('copy');x.remove()}m.textContent='복사했어요.'}$('askC').onclick=()=>copy($('askO').textContent,$('askM'));
+/* ---- 로봇 ---- */
+const FACE=['0000001010000001000101110','0101011111111110111000100','1000101010001000101010001','0010001110111110010000100','0010001110001000000000100'];// ?  하트 X 화살표... (0~4)
+FACE[0]='0111000010001000000000100';FACE[1]='0101011111111110111000100';FACE[2]='0000001010000001000101110';FACE[3]='0010001110111110111001010';FACE[4]='1000101010001000101010001';const ANG=[90,20,65,115,160];
+$('face').append(...Array.from({length:25},()=>E('i')));let port=null,wr=null,lastSent=-1;
+function send(n,names){const F=FACE[n];[...$('face').children].forEach((e,i)=>e.className=F[i]==='1'?'on':'');$('arm').style.transform=`rotate(${ANG[n]-90}deg)`;$('say').textContent=n?`신호 ${n} · ${names&&names[n-1]||'종류 '+n}`:'신호 0 · 잘 모르겠어요. 사람이 도와주세요.';if($('snd').checked&&n!==lastSent)beep(n);if(wr&&n!==lastSent)wr.write(new TextEncoder().encode(n+'\n')).catch(()=>{$('rSt').textContent='연결이 끊겼어요.';wr=null});lastSent=n}
+function beep(n){const a=ac||(ac=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=[196,523,659,784,988][n];g.gain.value=.12;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.18)}
+[0,1,2,3,4].forEach(n=>$('rBtn').append(E('button',{textContent:'신호 '+n,onclick:()=>{lastSent=-1;send(n)}})));
+$('rCon').onclick=async()=>{if(!navigator.serial){$('rSt').textContent='이 브라우저는 연결을 지원하지 않아요. 컴퓨터의 크롬이나 엣지를 써 주세요.';return}try{port=await navigator.serial.requestPort({filters:[{usbVendorId:0x0d28}]});await port.open({baudRate:115200});wr=port.writable.getWriter();$('rSt').textContent='연결됨';lastSent=-1}catch(e){$('rSt').textContent='연결하지 못했어요. 케이블과 다른 창의 연결을 확인하세요. ('+e.name+')'}};
+$('mk').textContent=`pins.setAudioPinEnabled(false)
+serial.setBaudRate(BaudRate.BaudRate115200)
+basic.showIcon(IconNames.Asleep)
+serial.onDataReceived(serial.delimiters(Delimiters.NewLine), function () {
+    let n = parseInt(serial.readUntil(serial.delimiters(Delimiters.NewLine)))
+    if (n == 1) {
+        basic.showIcon(IconNames.Heart)
+        pins.servoWritePin(AnalogPin.P0, 20)
+        music.playTone(523, 150)
+    } else if (n == 2) {
+        basic.showIcon(IconNames.Happy)
+        pins.servoWritePin(AnalogPin.P0, 65)
+        music.playTone(659, 150)
+    } else if (n == 3) {
+        basic.showIcon(IconNames.House)
+        pins.servoWritePin(AnalogPin.P0, 115)
+        music.playTone(784, 150)
+    } else if (n == 4) {
+        basic.showIcon(IconNames.No)
+        pins.servoWritePin(AnalogPin.P0, 160)
+        music.playTone(988, 150)
+    } else {
+        basic.showString("?")
+        pins.servoWritePin(AnalogPin.P0, 90)
+    }
+})
+input.onButtonPressed(Button.A, function () {
+    basic.showIcon(IconNames.Heart)
+    pins.servoWritePin(AnalogPin.P0, 20)
+})
+input.onButtonPressed(Button.B, function () {
+    basic.showIcon(IconNames.No)
+    pins.servoWritePin(AnalogPin.P0, 160)
+})`;$('mkC').onclick=e=>copy($('mk').textContent,e.target);send(2);$('say').textContent='신호를 기다리고 있어요.';lastSent=-1;
+/* ---- 시계 ---- */
+let S=600,S0=600,tk=0;const show=()=>$('clock').textContent=`${String(S/60|0).padStart(2,'0')}:${String(S%60).padStart(2,'0')}`;[1,3,5,10,15,20,40].forEach(m=>$('tb').append(E('button',{textContent:m+'분',onclick:()=>{S=S0=m*60;show()}})));$('tGo').onclick=()=>{if(tk){clearInterval(tk);tk=0;return}const end=Date.now()+S*1000;tk=setInterval(()=>{S=Math.max(0,Math.round((end-Date.now())/1000));show();if(!S){clearInterval(tk);tk=0;$('clock').textContent='끝!';beep(3)}},250)};$('tRe').onclick=()=>{clearInterval(tk);tk=0;S=S0;show()};
+tab('eye');
+</script></body></html>
